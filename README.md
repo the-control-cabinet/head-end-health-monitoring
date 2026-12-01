@@ -1,11 +1,10 @@
-# Head-End Health and Availability: Monitoring the BMS Itself (Design Stage)
-
+# Head-End Health and Availability: Monitoring the BMS Itself
 **Monitoring the building-automation system as a system, the way BMS supervisors are judged on uptime: integration and device availability, controller health, network and internet status, backup success and a scheduled restore test, with availability KPIs and alarms routed through the alarm strategy.**
 
 [![YouTube](https://img.shields.io/badge/YouTube-The%20Control%20Cabinet-red?logo=youtube)](https://www.youtube.com/channel/UC5Cupmz7vlfcodpCX7k8iuQ)
-[![Portfolio](https://img.shields.io/badge/Portfolio-the--control--cabinet-24292f?logo=github)](https://github.com/the-control-cabinet/the-control-cabinet)
+[![Portfolio](https://img.shields.io/badge/Portfolio-the--control--cabinet-24292f?logo=github)](https://github.com/the-control-cabinet)
 ![Domain](https://img.shields.io/badge/BMS-system%20health-blue)
-![Status](https://img.shields.io/badge/Status-Design%20stage-yellow)
+![Status](https://img.shields.io/badge/Status-Partly%20live-yellowgreen)
 
 > **The short version:**
 > - **Availability KPIs:** % of integrations loaded, devices online by type (ESPHome, Zigbee, BLE proxies), gateway health (RAMSES-II, Zigbee, MQTT).
@@ -26,7 +25,7 @@
 | Restore-test procedure | ✅ Written ([doc 03](docs/03-restore-test.md)) |
 | **RAMSES-II gateway health** (traffic-based, auto-restart watchdog) | ✅ Live: built during a real gateway fault ([gateway case](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B6-gateway-reliability.md)) |
 | **Wi-Fi network health** (per-device signal, access point status, alerts) | ✅ Live ([home network monitoring](https://github.com/the-control-cabinet/home-network-monitoring-aimesh-ha)) |
-| ESPHome debug sensors (uptime, Wi-Fi signal, heap, loop time, reset reason) | ✅ Live on the fleet ([fleet standards](https://github.com/the-control-cabinet/esphome-fleet-standards)) |
+| ESPHome health sensors (online, Wi-Fi signal, reset reason) on every board; heap/loop-time diagnostics only during an investigation, then retired ([fleet standards](https://github.com/the-control-cabinet/esphome-fleet-standards)) | ✅ Live |
 | Availability dashboard, monthly report, first timed restore test | ⏳ To build |
 
 ## Why monitor the BMS itself
