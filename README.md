@@ -26,6 +26,7 @@
 | **RAMSES-II gateway health** (traffic-based, auto-restart watchdog) | ✅ Live: built during a real gateway fault ([gateway case](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B6-gateway-reliability.md)) |
 | **Wi-Fi network health** (per-device signal, access point status, alerts) | ✅ Live ([home network monitoring](https://github.com/the-control-cabinet/home-network-monitoring-aimesh-ha)) |
 | ESPHome health sensors (online, Wi-Fi signal, reset reason) on every board; heap/loop-time diagnostics only during an investigation, then retired ([fleet standards](https://github.com/the-control-cabinet/esphome-fleet-standards)) | ✅ Live |
+| Head-end freeze diagnosed (ADB integration) and database audit | ✅ Done (Nov-Dec 2026, below) |
 | Availability dashboard, monthly report, first timed restore test | ⏳ To build |
 
 ## Why monitor the BMS itself
@@ -80,6 +81,17 @@ flowchart TB
 | Backup failed | No successful backup in 26 h | P3 |
 | Disk high | > 85 % | P3 |
 | Internet down | WAN down > 10 min | P4 (local control continues) |
+
+## Case: the head-end itself was freezing (Nov 2026)
+
+A plant controller kept dropping its connection to Home Assistant. A temporary 1 s heartbeat from the board showed values arriving **late but complete**, in bursts, every ~10 minutes: the board was fine and **Home Assistant had stopped processing for 10-11 s**. Each gap matched, to the second, a log warning that a media player update was taking over 10 seconds: the Android TV (ADB) integration waiting on sleeping TV sticks. Its 8 devices and 16 entities were used by nothing, so it was disabled; with the board's message rate also cut, drops fell ~96 % ([plant monitoring doc 19](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome/blob/main/docs/19-control-room-esp-api-drops.md)).
+
+**Lesson for any head-end:** an integration that blocks the event loop looks like a field-device or network fault. A heartbeat that separates "late" from "lost" is the quickest test.
+
+## Housekeeping audit (Dec 2026)
+
+- **661 unavailable entities**, sorted by integration and by device: most expected (devices off or asleep), the rest leftovers to remove ([HA housekeeping](https://github.com/the-control-cabinet/ha-areas-dashboards-automations/blob/main/docs/08-housekeeping-audit-and-recorder.md)).
+- **Database writers:** ~1.16 M state rows a day; the worst writers fixed at source (board traffic, a polling air conditioner); database repacked 6.7 → 5.6 GB.
 
 ## Lessons already built in
 
